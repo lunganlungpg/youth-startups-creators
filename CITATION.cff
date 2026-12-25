@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it as below.
+title: "Youth startups and creators 2026-2027: global and India"
+type: software
+authors:
+  - name: Lunganlung
+version: 0.1.0
+license: MIT
+date-released: 2026-12-25
+repository-code: https://github.com/lunganlungpg/youth-startups-creators

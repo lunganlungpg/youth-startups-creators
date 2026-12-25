@@ -1,0 +1,2 @@
+# Versions behind the stored figures (Python 3.13)
+matplotlib==3.11.2

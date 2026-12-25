@@ -1,0 +1,18 @@
+id,topic,region,group,metric,value,low,high,unit,period,n,kind,source,ref,check,check_url,note
+second_job_in,ambition,India,workers,Have or look for a second job,58,,,%,October 2025,,survey,Randstad,1,confirmed,https://navbharatlive.com/career/india-58-percent-employees-moonlighting-second-job-report-rgs12,Highest of 35 countries.
+second_job,ambition,world,workers,Have or look for a second job,40,,,%,October 2025,27062,survey,Randstad,1,confirmed,https://navbharatlive.com/career/india-58-percent-employees-moonlighting-second-job-report-rgs12,Reports differ: some say that 40% already have a second job.
+ambition_in,ambition,India,Gen Z,Would like to start a business,94,,,%,2026,,survey,LinkedIn,2,not checked,,
+ambition,ambition,world,Gen Z,Would like to start a business,72,,,%,2026,,survey,LinkedIn,2,not checked,,
+creator_under10,creators,US,creators 18–65,"Earn under US$10,000 a year",48.7,,,%,January 2026,1000,survey,The Influencer Marketing Factory,13,confirmed,https://www.accessnewswire.com/newsroom/en/business-and-professional-services/the-influencer-marketing-factory-releases-2026-creator-economy-r-1140256,
+creator_mid,creators,US,creators 18–65,"Earn US$10,000–100,000 a year",45.6,,,%,January 2026,1000,survey,The Influencer Marketing Factory,13,confirmed,https://www.accessnewswire.com/newsroom/en/business-and-professional-services/the-influencer-marketing-factory-releases-2026-creator-economy-r-1140256,
+creator_over100,creators,US,creators 18–65,"Earn US$100,000 or more a year",5.7,,,%,January 2026,1000,survey,The Influencer Marketing Factory,13,confirmed,https://www.accessnewswire.com/newsroom/en/business-and-professional-services/the-influencer-marketing-factory-releases-2026-creator-economy-r-1140256,
+campaign_median,creators,world,creators,Median brand payment per campaign,3000,,,US$,2025,14400,platform data,CreatorIQ,12,corrected,https://creatoriq.com/press/releases/state-of-creator-compensation-,The survey text called this the median income per year.
+campaign_mean,creators,world,creators,Average brand payment per campaign,11400,,,US$,2025,14400,platform data,CreatorIQ,12,confirmed,https://creatoriq.com/press/releases/state-of-creator-compensation-,
+campaign_top10,creators,world,creators,Share of payments going to the top 10%,62,,,%,2025,14400,platform data,CreatorIQ,12,confirmed,https://creatoriq.com/press/releases/state-of-creator-compensation-,
+campaign_top1,creators,world,creators,Share of payments going to the top 1%,21,,,%,2025,14400,platform data,CreatorIQ,12,confirmed,https://digitalapplied.com/blog/creator-economy-statistics-2026-data-points,
+saas_mrr,software,world,small software firms,Median monthly revenue of profitable ones,4200,,,US$,2026,,vendor data,Freemius,8,not checked,,
+saas_under1k,software,world,small software firms,"Earn under US$1,000 a month",70,,,%,2026,,estimate,RockingWeb,8,not checked,,
+saas_top,software,world,small software firms,"Earn over US$50,000 a month",1.5,1,2,%,2026,,estimate,RockingWeb,8,not checked,,
+b2c_funding,India,India,startups,Funding of consumer e-commerce,1.6,,,US$ billion,2026,,estimate,Fortune India,15,not checked,,Down 33% in a year.
+b2c_deals,India,India,startups,Early-stage deals in consumer e-commerce,97,,,deals,2026,,estimate,Fortune India,15,not checked,,125 the year before.
+courts,India,India,all,Pickleball courts in Mumbai,500,,,courts,2026,,estimate,Pickleball industry sites,17,not checked,,100 a year before. From companies that sell courts and paddles.

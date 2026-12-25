@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youthstartups"
+version = "0.1.0"
+description = "Youth startups and creators 2026-2027: checks and simple mathematics for published figures"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Lunganlung" }]
+license = "MIT"
+keywords = ["survey", "Gen Z", "India", "confidence intervals", "lognormal"]
+dependencies = []
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.8"]
+dev = ["pytest>=8", "ruff>=0.5", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
