@@ -1,0 +1,11 @@
+function,arguments,value
+top_share,3000.0 11400.0 0.1,0.6377543006784416
+top_share,3000.0 11400.0 0.01,0.2443638776463672
+median_from_shares,10000.0 0.487 100000.0 0.943,10476.230671955867
+customers_needed,4200.0 29.0,145.0
+customers_needed,4200.0 199.0,22.0
+customers_needed,400.0 100.0,4.0
+lifetime_value,100.0 0.8 0.05,1600.0
+payback_months,240.0 100.0 0.8,3.0
+visitors_needed,0.02 0.95,149.0
+visitors_needed,0.01 0.99,459.0
