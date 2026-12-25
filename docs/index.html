@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youth startups and creators 2026–2027</title>
+<style>
+:root{--bg:#fff;--panel:#f7f7f5;--ink:#191919;--muted:#5f5f5f;--line:#dcdcd8;--grid:#e7e7e7;--s1:#257de0;--s2:#e0601f;--s3:#009e7f;--grey:#9a9a9a}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#222;--ink:#efefef;--muted:#a8a8a8;--line:#3b3b3b;--grid:#303030;--s1:#4b9cf2;--s2:#e06a2c;--s3:#10a585;--grey:#7d7d7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4em}h2{font-size:1.35rem;margin:2.2em 0 .3em;padding-top:.6em;border-top:1px solid var(--line)}
+p{max-width:46em;margin:.5em 0 1em}a{color:var(--s1)}nav{font:14px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;margin:1em 0}
+.demo{font:14px/1.45 system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.c{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:10px}
+label{display:flex;flex-direction:column;gap:2px;color:var(--muted);flex:1 1 150px;max-width:230px}
+output{color:var(--ink);font-variant-numeric:tabular-nums}input[type=range]{width:100%;min-height:28px;accent-color:var(--s1)}
+input[type=search],select{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:42px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font:12px system-ui,sans-serif;fill:var(--muted)}svg text.i{fill:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 28px;margin:8px 0}.stats b{display:block;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}.stats span{color:var(--muted);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}.key i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle}
+.note{color:var(--muted);font-size:13px;margin:.6em 0 0;max-width:none}
+#list{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto;border-top:1px solid var(--line)}
+#list li{display:grid;grid-template-columns:8.5em 1fr;gap:2px 14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+#list b{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}#list small{display:block;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>Youth startups and creators 2026–2027</h1>
+<p>What published reports say about creators, small software firms and side jobs, and how far the numbers can be trusted. Search the figures, then test numbers like them.</p>
+<nav><a href="#figures">Figures</a><a href="#income">Skewed incomes</a><a href="#business">Price and customers</a><a href="https://github.com/lunganlungpg/youth-startups-creators/blob/main/docs/survey.md">Full text</a><a href="https://github.com/lunganlungpg/youth-startups-creators">Code</a></nav>
+
+<section id="figures"><h2>1. The figures</h2>
+<div class="demo"><div class="c">
+<label>Search<input id="q" type="search" placeholder="for example: saving"></label>
+<label>Topic<select id="topic"></select></label><label>Place<select id="region"></select></label><label>Check<select id="check"></select></label></div>
+<p class="note" id="count" aria-live="polite"></p><ul id="list"></ul>
+<p class="note">Confirmed: another source gives the same figure. Corrected: the first version was wrong or misleading. Updated: a newer figure was found. Not checked: taken from the survey text as it is.</p></div></section>
+
+<section id="income"><h2>2. Why the average misleads</h2>
+<p>When a few people earn very much, the average is far above what a typical person gets. In 2025 the median brand payment to creators was US$3,000 per campaign and the average US$11,400. From these two numbers alone, a lognormal model says that the top 10% receive 64% of the money. The reported figure is 62%.</p>
+<div class="demo"><div class="c">
+<label>Median <output id="i-m-o"></output><input id="i-m" type="range" min="500" max="20000" step="100" value="3000"></label>
+<label>Average, times the median <output id="i-r-o"></output><input id="i-r" type="range" min="1.05" max="8" step="0.05" value="3.8"></label></div>
+<div id="i"></div><div class="stats" id="i-s"></div>
+<p class="note">The curve shows what share of all money the lower-paid part of the people receives. The straight line would be equal pay.</p></div></section>
+
+<section id="business"><h2>3. What must a small product earn?</h2>
+<p>The median profitable small software firm in the survey earns US$4,200 a month, at prices between US$29 and US$199. The curve shows how many paying customers that takes.</p>
+<div class="demo"><div class="c">
+<label>Revenue wanted a month <output id="b-m-o"></output><input id="b-m" type="range" min="500" max="50000" step="100" value="4200"></label>
+<label>Price a month <output id="b-p-o"></output><input id="b-p" type="range" min="5" max="300" step="1" value="29"></label>
+<label>Customers who leave each month <output id="b-c-o"></output><input id="b-c" type="range" min="0.5" max="20" step="0.5" value="5"></label>
+<label>Visitors who buy <output id="b-r-o"></output><input id="b-r" type="range" min="0.1" max="10" step="0.1" value="2"></label></div>
+<div id="b"></div><div class="stats" id="b-s"></div>
+<p class="note">The gross margin is taken as 80%. The last number is a test for a new idea: if so many visitors come and nobody buys, the true share of buyers is probably lower than you hoped (95% certainty).</p></div></section>
+
+<script>
+const CLAIMS=/*claims*/[{"id": "second_job_in", "topic": "ambition", "region": "India", "group": "workers", "metric": "Have or look for a second job", "value": 58.0, "unit": "%", "period": "October 2025", "source": "Randstad", "check": "confirmed", "check_url": "https://navbharatlive.com/career/india-58-percent-employees-moonlighting-second-job-report-rgs12", "note": "Highest of 35 countries."},
+{"id": "second_job", "topic": "ambition", "region": "world", "group": "workers", "metric": "Have or look for a second job", "value": 40.0, "unit": "%", "period": "October 2025", "n": 27062.0, "source": "Randstad", "check": "confirmed", "check_url": "https://navbharatlive.com/career/india-58-percent-employees-moonlighting-second-job-report-rgs12", "note": "Reports differ: some say that 40% already have a second job."},
+{"id": "ambition_in", "topic": "ambition", "region": "India", "group": "Gen Z", "metric": "Would like to start a business", "value": 94.0, "unit": "%", "period": "2026", "source": "LinkedIn", "check": "not checked"},
+{"id": "ambition", "topic": "ambition", "region": "world", "group": "Gen Z", "metric": "Would like to start a business", "value": 72.0, "unit": "%", "period": "2026", "source": "LinkedIn", "check": "not checked"},
+{"id": "creator_under10", "topic": "creators", "region": "US", "group": "creators 18–65", "metric": "Earn under US$10,000 a year", "value": 48.7, "unit": "%", "period": "January 2026", "n": 1000.0, "source": "The Influencer Marketing Factory", "check": "confirmed", "check_url": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/the-influencer-marketing-factory-releases-2026-creator-economy-r-1140256"},
+{"id": "creator_mid", "topic": "creators", "region": "US", "group": "creators 18–65", "metric": "Earn US$10,000–100,000 a year", "value": 45.6, "unit": "%", "period": "January 2026", "n": 1000.0, "source": "The Influencer Marketing Factory", "check": "confirmed", "check_url": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/the-influencer-marketing-factory-releases-2026-creator-economy-r-1140256"},
+{"id": "creator_over100", "topic": "creators", "region": "US", "group": "creators 18–65", "metric": "Earn US$100,000 or more a year", "value": 5.7, "unit": "%", "period": "January 2026", "n": 1000.0, "source": "The Influencer Marketing Factory", "check": "confirmed", "check_url": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/the-influencer-marketing-factory-releases-2026-creator-economy-r-1140256"},
+{"id": "campaign_median", "topic": "creators", "region": "world", "group": "creators", "metric": "Median brand payment per campaign", "value": 3000.0, "unit": "US$", "period": "2025", "n": 14400.0, "source": "CreatorIQ", "check": "corrected", "check_url": "https://creatoriq.com/press/releases/state-of-creator-compensation-", "note": "The survey text called this the median income per year."},
+{"id": "campaign_mean", "topic": "creators", "region": "world", "group": "creators", "metric": "Average brand payment per campaign", "value": 11400.0, "unit": "US$", "period": "2025", "n": 14400.0, "source": "CreatorIQ", "check": "confirmed", "check_url": "https://creatoriq.com/press/releases/state-of-creator-compensation-"},
+{"id": "campaign_top10", "topic": "creators", "region": "world", "group": "creators", "metric": "Share of payments going to the top 10%", "value": 62.0, "unit": "%", "period": "2025", "n": 14400.0, "source": "CreatorIQ", "check": "confirmed", "check_url": "https://creatoriq.com/press/releases/state-of-creator-compensation-"},
+{"id": "campaign_top1", "topic": "creators", "region": "world", "group": "creators", "metric": "Share of payments going to the top 1%", "value": 21.0, "unit": "%", "period": "2025", "n": 14400.0, "source": "CreatorIQ", "check": "confirmed", "check_url": "https://digitalapplied.com/blog/creator-economy-statistics-2026-data-points"},
+{"id": "saas_mrr", "topic": "software", "region": "world", "group": "small software firms", "metric": "Median monthly revenue of profitable ones", "value": 4200.0, "unit": "US$", "period": "2026", "source": "Freemius", "check": "not checked"},
+{"id": "saas_under1k", "topic": "software", "region": "world", "group": "small software firms", "metric": "Earn under US$1,000 a month", "value": 70.0, "unit": "%", "period": "2026", "source": "RockingWeb", "check": "not checked"},
+{"id": "saas_top", "topic": "software", "region": "world", "group": "small software firms", "metric": "Earn over US$50,000 a month", "value": 1.5, "low": 1.0, "high": 2.0, "unit": "%", "period": "2026", "source": "RockingWeb", "check": "not checked"},
+{"id": "b2c_funding", "topic": "India", "region": "India", "group": "startups", "metric": "Funding of consumer e-commerce", "value": 1.6, "unit": "US$ billion", "period": "2026", "source": "Fortune India", "check": "not checked", "note": "Down 33% in a year."},
+{"id": "b2c_deals", "topic": "India", "region": "India", "group": "startups", "metric": "Early-stage deals in consumer e-commerce", "value": 97.0, "unit": "deals", "period": "2026", "source": "Fortune India", "check": "not checked", "note": "125 the year before."},
+{"id": "courts", "topic": "India", "region": "India", "group": "all", "metric": "Pickleball courts in Mumbai", "value": 500.0, "unit": "courts", "period": "2026", "source": "Pickleball industry sites", "check": "not checked", "note": "100 a year before. From companies that sell courts and paddles."}]/*end*/;
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),inr=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:0});
+const lakh=x=>x>=1e7?'₹'+fmt(x/1e7,2)+' crore':x>=1e5?'₹'+fmt(x/1e5,1)+' lakh':inr(x);
+/* mathematics, the same as in src */
+const dens=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function cdf(x){if(Math.abs(x)>3){let f=0;for(let k=200;k;k--)f=k/(Math.abs(x)+f);const t=dens(x)/(Math.abs(x)+f);return x>0?1-t:t}let t=x,s=x;for(let k=1;Math.abs(t)>1e-17;k++){t*=x*x/(2*k+1);s+=t}return .5+dens(x)*s}
+function quantile(p){let a=-40,b=40;for(let i=0;i<40;i++){const m=(a+b)/2;cdf(m)<p?a=m:b=m}let x=(a+b)/2;for(let i=0;i<3;i++)x-=(cdf(x)-p)/dens(x);return x}
+const Z=quantile(.975);
+function wilson(p,n,d=1){const m=n/d,c=(p+Z*Z/(2*m))/(1+Z*Z/m),h=Z*Math.sqrt(p*(1-p)/m+Z*Z/(4*m*m))/(1+Z*Z/m);return[Math.max(0,Math.min(p,c-h)),Math.min(1,Math.max(p,c+h))]}
+const topShare=(sigma,q)=>cdf(sigma-quantile(1-q));
+/* charts */
+const css=v=>`var(--${v})`;
+function chart(el,o){const W=Math.max(320,Math.min(900,$(el).clientWidth||640)),H=o.h||260,L=o.left||56,R=14,T=12,B=40,x=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R),y=v=>H-B-(v-o.y[0])/(o.y[1]-o.y[0])*(H-T-B);
+let s='';for(const t of ticks(o.y,4))s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`;
+for(const t of ticks(o.x,W<480?4:7))s+=`<text x="${x(t)}" y="${H-B+16}" text-anchor="middle">${o.fx(t)}</text>`;
+s+=`<text x="${(L+W-R)/2}" y="${H-5}" text-anchor="middle">${o.xl}</text>`;
+for(const l of o.lines)s+=`<polyline fill="none" stroke="${css(l.c)}" stroke-width="2" ${l.dash?'stroke-dasharray="5 4"':''} points="${l.p.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>`;
+for(const d of o.dots||[])s+=`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="4.5" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>`;
+$(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}">${s}<g class="tip"></g></svg>`;
+const svg=$(el).firstChild,tip=svg.lastChild,main=o.lines[0].p;
+const move=e=>{const b=svg.getBoundingClientRect(),v=o.x[0]+((e.clientX-b.left)*W/b.width-L)/(W-L-R)*(o.x[1]-o.x[0]);let k=0;main.forEach((p,i)=>{if(Math.abs(p[0]-v)<Math.abs(main[k][0]-v))k=i});
+const X=x(main[k][0]),txt=[o.tx(main[k][0]),...o.lines.filter(l=>l.n).map(l=>l.n+': '+o.fy(l.p[k][1],1))],w=Math.max(...txt.map(t=>t.length))*6.6+14,lx=X+w+10>W?X-w-8:X+8;
+tip.innerHTML=`<line x1="${X}" x2="${X}" y1="${T}" y2="${H-B}" stroke="var(--grey)"/><rect x="${lx}" y="${T}" width="${w}" height="${txt.length*16+8}" rx="4" fill="var(--bg)" stroke="var(--line)"/>`+txt.map((t,i)=>`<text class="i" x="${lx+7}" y="${T+17+16*i}">${t}</text>`).join('')};
+svg.onpointermove=svg.onpointerdown=move;svg.onpointerleave=()=>tip.innerHTML=''}
+function ticks([a,b],n){const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),s=[1,2,5,10].find(k=>k*p>=r)*p,o=[];for(let t=Math.ceil(a/s-1e-9)*s;t<=b+s*1e-9;t+=s)o.push(+t.toFixed(10));return o}
+const stats=(id,a)=>$(id).innerHTML=a.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+const range=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n)),val=id=>+$(id).value,out=(id,t)=>$(id+'-o').textContent=t;
+/* figures */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function amount(c){const n=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}).replace('-','−'),v=c.low!=null?n(c.low)+'–'+n(c.high):n(c.value);const m=c.unit.match(/^(US\$|₹)\s?(.*)$/);return c.unit==='%'?v+'%':m?(m[1]+v+' '+m[2]).trim():v+' '+c.unit}
+for(const k of['topic','region','check'])$(k).innerHTML='<option value="">all</option>'+[...new Set(CLAIMS.map(c=>c[k]))].map(v=>`<option>${esc(v)}</option>`).join('');
+function list(){const q=$('q').value.toLowerCase().trim(),r=CLAIMS.filter(c=>['topic','region','check'].every(k=>!$(k).value||c[k]===$(k).value)&&(!q||[c.metric,c.group,c.source,c.topic,c.region,c.note].join(' ').toLowerCase().includes(q)));
+$('count').textContent=r.length+' of '+CLAIMS.length+' figures';
+$('list').innerHTML=r.map(c=>{let ci='';if(c.unit==='%'&&c.n&&c.id!=='fo_expiry'){const w=wilson(c.value/100,c.n);ci=` (95% interval ${fmt(100*w[0])}–${fmt(100*w[1])}%)`}
+return`<li><b>${esc(amount(c))}</b><div>${esc(c.metric)}<small>${esc(c.region)}, ${esc(c.group)}, ${esc(c.period)}. ${esc(c.source)}${c.n?', '+fmt(c.n)+' in the sample'+ci:''}</small><small>${c.check_url?`<a href="${esc(c.check_url)}">${c.check}</a>`:c.check}${c.note?'. '+esc(c.note):''}</small></div></li>`}).join('')||'<li>No figure matches. Try a shorter word.</li>'}
+['q','topic','region','check'].forEach(i=>$(i).oninput=list);
+/* income */
+function income(){const m=val('i-m'),r=val('i-r'),s=Math.sqrt(2*Math.log(r));out('i-m','US$'+fmt(m));out('i-r',fmt(r,2)+' times, US$'+fmt(m*r));
+chart('i',{x:[0,100],y:[0,100],fx:v=>v+'%',fy:(v,k)=>fmt(v,k?1:0)+'%',tx:v=>'Lowest-paid '+fmt(v,1)+'%',xl:'People, from lowest to highest paid',alt:'Share of money received by the lower-paid part',lines:[{c:'s1',n:'receive',p:range(200,q=>[100*q,q<=0?0:q>=1?100:100*cdf(quantile(q)-s)])},{c:'grey',dash:1,p:[[0,0],[100,100]]}]});
+stats('i-s',[[fmt(100*topShare(s,.1))+'%','of the money goes to the top 10%'],[fmt(100*topShare(s,.01))+'%','goes to the top 1%'],[fmt(100*cdf(s/2))+'%','of people get less than the average']])}
+/* business */
+const customers=(m,p)=>Math.ceil(m/p-1e-9),visitors=(r,c=.95)=>Math.ceil(Math.log(1-c)/Math.log(1-r)-1e-9);
+function business(){const m=val('b-m'),p=val('b-p'),c=val('b-c')/100,r=val('b-r')/100;out('b-m','US$'+fmt(m));out('b-p','US$'+fmt(p));out('b-c',fmt(100*c,1)+'%');out('b-r',fmt(100*r,1)+'%');
+const X=range(118,s=>[10+290*s,m/(10+290*s)]);
+chart('b',{x:[0,300],y:[0,m/10],fx:v=>v,fy:v=>fmt(v),tx:v=>'US$'+fmt(v)+' a month',xl:'Price (US$ a month), customers needed',alt:'Customers needed for each price',lines:[{c:'s1',n:'customers',p:X}],dots:p>=10?[[p,m/p]]:[]});
+stats('b-s',[[fmt(customers(m,p)),'paying customers needed'],['US$'+fmt(p*.8/c),'gross profit from one customer'],[fmt(1/c,1)+' months','average stay'],[fmt(visitors(r)),'visitors to see a first sale']])}
+const demos={i:income,b:business};
+for(const k in demos)document.querySelectorAll(`[id^="${k}-"][type=range]`).forEach(e=>e.oninput=demos[k]);
+const all=()=>Object.values(demos).forEach(f=>f());list();all();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all()}});
+</script>
+</main></body></html>
